@@ -18,7 +18,22 @@
     const dom = document.createElement('section');
     dom.id = PLAYER_ID;
     dom.setAttribute('aria-label', 'Music player');
-    dom.innerHTML = '<div class="sh-track-title" aria-live="polite"></div><div class="sh-controls"><button type="button" class="sh-btn sh-back" aria-label="Previous track">◀◀</button><button type="button" class="sh-btn sh-play" aria-label="Play">▶</button><button type="button" class="sh-btn sh-next" aria-label="Next track">▶▶</button><button type="button" class="sh-btn sh-mute" aria-label="Mute" aria-pressed="false">🔈</button><input class="sh-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"></div><p class="sh-status" role="status"></p><audio class="sh-audio" preload="none"></audio>';
+    dom.innerHTML = `
+      <div class="sh-mini">
+        <button type="button" class="sh-btn sh-play" aria-label="Play">▶</button>
+        <div class="sh-track-title" aria-live="polite"></div>
+        <button type="button" class="sh-btn sh-expand" aria-label="Show player controls"
+          aria-expanded="false" aria-controls="sh-player-controls">⌃</button>
+      </div>
+      <div id="sh-player-controls" class="sh-controls" hidden>
+        <button type="button" class="sh-btn sh-back" aria-label="Previous track">◀◀</button>
+        <button type="button" class="sh-btn sh-next" aria-label="Next track">▶▶</button>
+        <button type="button" class="sh-btn sh-mute" aria-label="Mute" aria-pressed="false">🔈</button>
+        <input class="sh-volume" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+      </div>
+      <p class="sh-status" role="status"></p>
+      <audio class="sh-audio" preload="none"></audio>
+    `;
     document.body.append(dom); document.body.classList.add('has-sh-player');
     function reserveSpace() { document.body.style.setProperty('--sh-player-height', Math.ceil(dom.getBoundingClientRect().height) + 'px'); }
     reserveSpace();
@@ -27,6 +42,8 @@
     const audio = dom.querySelector('audio');
     const title = dom.querySelector('.sh-track-title');
     const play = dom.querySelector('.sh-play');
+    const expand = dom.querySelector('.sh-expand');
+    const controls = dom.querySelector('.sh-controls');
     const mute = dom.querySelector('.sh-mute');
     const slider = dom.querySelector('.sh-volume');
     const status = dom.querySelector('.sh-status');
@@ -68,7 +85,26 @@
       if (autoplay) start();
     }
     function toggle() { if (audio.paused || audio.ended) start(); else audio.pause(); }
+    function setExpanded(expanded) {
+      controls.hidden = !expanded;
+      expand.textContent = expanded ? '⌄' : '⌃';
+      expand.setAttribute('aria-expanded', String(expanded));
+      expand.setAttribute('aria-label', expanded ? 'Hide player controls' : 'Show player controls');
+      reserveSpace();
+    }
+    function updateReadingView() {
+      dom.classList.toggle('sh-away-from-top', window.scrollY > 24);
+    }
+    window.addEventListener('scroll', updateReadingView, { passive: true });
+    window.addEventListener('pageshow', updateReadingView);
+    updateReadingView();
     play.addEventListener('click', toggle);
+    expand.addEventListener('click', () => setExpanded(controls.hidden));
+    dom.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || controls.hidden) return;
+      setExpanded(false);
+      expand.focus();
+    });
     dom.querySelector('.sh-next').addEventListener('click', () => setTrack(idx+1,true));
     dom.querySelector('.sh-back').addEventListener('click', () => setTrack(idx-1,true));
     mute.addEventListener('click', () => { muted = !muted; applyVolume(); });

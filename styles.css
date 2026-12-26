@@ -24,8 +24,6 @@ a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offs
 .item-list li+li{border-top:1px solid #262626}
 .item-list a{display:flex;align-items:center;min-height:40px;color:#f1f1f1;text-decoration:none;font:15px/1.35 var(--mono);padding:8px 0;overflow-wrap:anywhere}
 .item-list a:hover,.item-list a:focus-visible{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
-.rotation{font:13px/1.5 var(--mono);color:#c5c5c5;border-top:1px solid #3f4a2a;padding-top:10px;margin-top:6px}
-.rotation span{color:var(--lime);font-weight:bold;display:block}
 .center-posts{grid-column:2;grid-row:1;text-align:center;padding:35px 6px 24px;min-width:0}
 .center-posts h2{font:700 clamp(28px,3vw,38px)/1.15 var(--mono);letter-spacing:-.045em;margin:0 0 26px;color:#000}
 .center-posts ul{list-style:none;padding:0;margin:0;border-top:2px solid #101010}

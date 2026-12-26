@@ -34,7 +34,7 @@ def build():
     index.write_text(text,encoding="utf-8")
     atom="http://www.w3.org/2005/Atom"; ET.register_namespace("atom",atom)
     rss=ET.Element("rss",version="2.0"); channel=ET.SubElement(rss,"channel")
-    for k,v in (("title","Shaltz"),("link",BASE_URL+"/"),("description","Thoughts on systems, markets, people, and how things actually work."),("language","en"),("lastBuildDate",format_datetime(datetime.now(timezone.utc)))): ET.SubElement(channel,k).text=v
+    for k,v in (("title","Shaltz"),("link",BASE_URL+"/"),("description","I like putting odds on things ten years out. Ask me when I last called a friend and I’ll probably have to check."),("language","en"),("lastBuildDate",format_datetime(datetime.now(timezone.utc)))): ET.SubElement(channel,k).text=v
     ET.SubElement(channel,f"{{{atom}}}link",href=BASE_URL+"/Feed.xml",rel="self",type="application/rss+xml")
     for p in articles:
         item=ET.SubElement(channel,"item")
