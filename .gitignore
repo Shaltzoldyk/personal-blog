@@ -26,3 +26,12 @@ build/
 *.bak
 *.swp
 *.swo
+
+.env*.local
+.env
+.env.*
+!.env.example
+
+# Unpublished essays
+/unpublished/
+/posts/superforecasting.html

@@ -30,7 +30,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  background: none;
   opacity: 0.08;
   pointer-events: none;
   z-index: 0;

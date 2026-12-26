@@ -1,0 +1,32 @@
+/* Original Shaltz player, sized for touch and safe-area insets. */
+body.has-sh-player{padding-bottom:calc(var(--sh-player-height, 132px) + 18px + env(safe-area-inset-bottom, 0px));}
+#shaltz-audio-player{
+ position:fixed;right:max(16px, env(safe-area-inset-right,0px));bottom:max(12px, env(safe-area-inset-bottom,0px));
+ z-index:1000;width:340px;max-width:calc(100% - 32px);padding:10px 12px;
+ background:#080808;color:#b6ff00;border:2px solid #b6ff00;border-radius:6px;
+ box-shadow:0 4px 14px #0008;font:14px/1.35 "Courier New",monospace;box-sizing:border-box;
+}
+#shaltz-audio-player,#shaltz-audio-player *{box-sizing:border-box}
+#shaltz-audio-player .sh-track-title{display:block;font-weight:700;margin:0 0 7px;overflow-wrap:anywhere}
+#shaltz-audio-player .sh-controls{display:flex;align-items:center;gap:6px;min-width:0;}
+#shaltz-audio-player .sh-btn{
+ display:inline-flex;justify-content:center;align-items:center;min-width:44px;min-height:44px;
+ padding:4px 7px;font:700 16px/1 "Courier New",monospace;
+ color:#b6ff00;background:#111;border:1px solid #b6ff00;border-radius:4px;cursor:pointer;
+ touch-action:manipulation;
+}
+#shaltz-audio-player .sh-btn:focus-visible,#shaltz-audio-player input:focus-visible{outline:2px solid white;outline-offset:2px}
+#shaltz-audio-player .sh-volume{flex:1;min-width:0;width:70px;min-height:44px;accent-color:#b6ff00;margin:0 2px;cursor:pointer;}
+#shaltz-audio-player .sh-status{color:#eee;font-size:12px;margin:6px 0 0}
+#shaltz-audio-player .sh-status:empty{display:none}
+#shaltz-audio-player .sh-audio{display:none}
+@media(max-width:560px){
+ #shaltz-audio-player{left:max(12px, env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));width:auto;max-width:none;bottom:max(8px,env(safe-area-inset-bottom,0px));padding:9px 10px}
+ #shaltz-audio-player .sh-controls{gap:7px;}
+}
+@media(max-width:335px){
+ #shaltz-audio-player .sh-controls{gap:4px;}
+ #shaltz-audio-player .sh-btn{padding:3px;min-width:44px}
+}
+
+#shaltz-audio-player [hidden]{display:none!important}

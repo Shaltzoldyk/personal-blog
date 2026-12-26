@@ -1,387 +1,86 @@
-/* ============================================================
-   SHALTZ MODE — TOXIC LIME EDITION
-   Index page only. Do not link from posts.
-   ============================================================ */
-
-:root {
-  --bright-red: #ff0000;
-  --bright-border: #b6ff00;
-  --bright-yellow: #b6ff00;
-  --lime-bg: #b6ff00;
-
-  --neon-1: #7cf7ff;
-  --neon-2: #ff5ef7;
-  --accent: #39ff14;
-
-  --text-dark: #0b0b0b;
-
-  --popup-bg-1: #060606;
-  --popup-bg-2: #0b0b0b;
-  --popup-border: rgba(20,211,154,0.14);
-  --popup-accent: #14d39a;
-  --popup-outer-frame: #ffffff;
-
-  --overlay-color: rgba(0,0,0,0.35);
-}
-
+/* SHALTZ MODE — TOXIC LIME EDITION */
+:root{--lime:#b6ff00;--red:#ef0808;--ink:#0b0b0b;--white:#fff;--mono:"Courier New",Courier,monospace}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;padding:0}
-
-.hidden{display:none!important}
-
-/* ============================================================
-   PAGE DIM OVERLAY
-   ============================================================ */
-
-#page-dim-overlay{
-position:fixed;
-inset:0;
-background:var(--overlay-color);
-z-index:9990;
-pointer-events:none;
-opacity:0;
-transition:opacity 220ms ease;
+html{margin:0;padding:0}
+body{margin:0;background:var(--lime);color:var(--ink);font-family:var(--mono);min-height:100vh}
+::selection{background:var(--ink);color:var(--lime)}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.skip-link{position:absolute;left:16px;top:-100px;background:#111;color:var(--lime);padding:12px;z-index:999}
+.skip-link:focus{top:8px}
+.old-header{width:100%;background:var(--red);border-bottom:4px solid var(--ink);text-align:center;padding:20px 24px 14px}
+.header-brand{display:flex;align-items:center;justify-content:center;gap:14px;max-width:1260px;margin:auto}
+.site-logo{width:44px;height:44px;object-fit:contain;flex:none;border:2px solid var(--ink)}
+.old-site-title{font-family:var(--mono);font-size:clamp(28px,3.25vw,48px);line-height:1.12;letter-spacing:-.055em;margin:0;color:var(--lime);text-shadow:2px 2px var(--ink)}
+.old-sep{height:2px;background:var(--lime);max-width:1260px;margin:12px auto 10px}
+.old-marquee{font-size:clamp(13px,1.3vw,16px);line-height:1.5;color:var(--lime);font-weight:700;text-shadow:1px 1px #751010}
+#main-content{max-width:1280px;margin:0 auto;padding:30px 24px 22px}
+.hub{display:grid;grid-template-columns:minmax(225px,1fr) minmax(0,1.7fr) minmax(225px,1fr);gap:22px;align-items:start}
+.side-cards{display:flex;flex-direction:column;gap:20px;min-width:0}
+.left-side{grid-column:1;grid-row:1}
+.right-side{grid-column:3;grid-row:1}
+.side-card{background:#0b0b0b;color:#f8f8f8;border:3px solid #fff;outline:1px solid #101010;box-shadow:5px 5px 0 #202020;min-width:0;padding:15px 15px 12px;border-radius:4px}
+.side-card .title-link{font:700 17px/1.2 var(--mono);color:var(--lime);margin:0;padding-bottom:10px;border-bottom:1px solid #3f4a2a;text-decoration:underline;text-underline-offset:3px}
+.item-list{list-style:none;margin:5px 0 0;padding:0}
+.item-list li+li{border-top:1px solid #262626}
+.item-list a{display:flex;align-items:center;min-height:40px;color:#f1f1f1;text-decoration:none;font:15px/1.35 var(--mono);padding:8px 0;overflow-wrap:anywhere}
+.item-list a:hover,.item-list a:focus-visible{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.rotation{font:13px/1.5 var(--mono);color:#c5c5c5;border-top:1px solid #3f4a2a;padding-top:10px;margin-top:6px}
+.rotation span{color:var(--lime);font-weight:bold;display:block}
+.center-posts{grid-column:2;grid-row:1;text-align:center;padding:35px 6px 24px;min-width:0}
+.center-posts h2{font:700 clamp(28px,3vw,38px)/1.15 var(--mono);letter-spacing:-.045em;margin:0 0 26px;color:#000}
+.center-posts ul{list-style:none;padding:0;margin:0;border-top:2px solid #101010}
+.center-posts li{border-bottom:1px solid #2229}
+.center-posts li a{display:flex;justify-content:center;align-items:center;min-height:76px;padding:19px 10px;font:700 clamp(21px,2.1vw,30px)/1.22 var(--mono);letter-spacing:-.045em;color:#000;text-decoration:none;overflow-wrap:break-word}
+.center-posts li a:hover,.center-posts li a:focus-visible{background:#101010;color:var(--lime);outline-color:#101010}
+.archive{margin-top:27px}
+.archive h3{font:700 14px/1.4 var(--mono);margin:0 0 6px}
+.archive a{color:var(--ink);font:700 17px/1.3 var(--mono);text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.sh-terminal{max-width:1232px;margin:14px auto 28px;background:#080808;color:var(--lime);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 16px;border:2px solid #fff;box-shadow:4px 4px 0 #101010;font-size:15px;line-height:1.5;border-radius:3px}
+.sh-terminal .rss{color:var(--lime);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+#sh-post-popup{padding:0;background:#0a0a0a;color:#ececec;border:3px solid #fff;box-shadow:6px 6px 0 #000;max-width:min(860px,calc(100% - 40px));width:860px;max-height:calc(100dvh - 40px);overflow:auto}
+#sh-post-popup::backdrop{background:#000a}
+.sh-popup-topbar{position:sticky;top:0;background:#0a0a0a;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 20px;border-bottom:1px solid #444;z-index:1}
+.sh-popup-topbar a{color:var(--lime);font:14px var(--mono);text-underline-offset:3px}
+.sh-popup-close{color:var(--lime);background:#111;border:1px solid var(--lime);min-height:44px;min-width:44px;font:24px var(--mono);cursor:pointer}
+.sh-popup-body .post-container{margin:26px auto 40px;padding:0 27px}
+.sh-popup-body .back-home{display:none}
+body.modal-open{overflow:hidden}
+@media(max-width:1280px){.sh-terminal{margin-inline:24px}}
+@media(max-width:900px){
+  .hub{grid-template-columns:1fr 1fr;gap:18px}
+  .center-posts{grid-column:1 / -1;grid-row:1;padding:0 0 8px;max-width:670px;width:100%;margin:auto}
+  .left-side{grid-column:1;grid-row:2}
+  .right-side{grid-column:2;grid-row:2}
+  .center-posts h2{margin-bottom:18px}
+  .center-posts li a{font-size:25px;min-height:65px}
+  .archive{margin-top:16px}
+  .old-site-title{font-size:clamp(27px,4vw,38px)}
 }
-
-#page-dim-overlay.visible{
-pointer-events:auto;
-opacity:1;
+@media(max-width:560px){
+  .old-header{padding:16px 14px 12px;border-bottom-width:3px}
+  .header-brand{gap:10px}
+  .site-logo{width:34px;height:34px}
+  .old-site-title{font-size:clamp(25px,6.8vw,34px);line-height:1.04;letter-spacing:-.055em;text-align:left}
+  .old-sep{margin:12px auto 8px}
+  .old-marquee{font-size:13px;line-height:1.45}
+  #main-content{padding:22px 16px 18px}
+  .hub{display:flex;flex-direction:column;gap:17px}
+  .center-posts{max-width:none;padding:0 0 8px}
+  .center-posts h2{font-size:29px;margin:0 0 15px}
+  .center-posts li a{font-size:22px;min-height:65px;padding:15px 10px}
+  .archive{margin-top:15px}
+  .side-cards{width:100%;gap:17px}
+  .side-card{padding:15px 16px 13px;border-width:3px;box-shadow:4px 4px 0 #202020}
+  .side-card .title-link{font-size:18px}
+  .item-list a{font-size:16px;min-height:44px}
+  .sh-terminal{margin:0 16px 22px;padding:9px 12px;font-size:13px}
 }
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-/* ============================================================
-   PAGE BACKGROUND
-   ============================================================ */
-
-body{
-background:var(--lime-bg);
-color:var(--text-dark);
-font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Courier New",monospace;
-}
-
-/* ============================================================
-   HEADER
-   ============================================================ */
-
-.old-header{
-width:100%;
-background:var(--bright-red);
-border-bottom:4px solid var(--bright-border);
-box-shadow:0 4px 18px rgba(0,0,0,0.35);
-text-align:center;
-padding:16px 0 10px;
-z-index:20;
-}
-
-.old-site-title{
-margin:0;
-font-family:"Courier New",monospace;
-font-size:48px;
-color:var(--bright-border);
-text-shadow:2px 2px rgba(0,0,0,0.75);
-}
-
-.old-sep{
-height:4px;
-background:var(--bright-border);
-width:95%;
-margin:8px auto;
-}
-
-.old-marquee{
-font-family:"Courier New",monospace;
-font-size:13px;
-color:var(--bright-border);
-}
-
-.site-logo{
-width:48px;
-height:48px;
-object-fit:contain;
-margin-right:10px;
-border-radius:6px;
-border:2px solid rgba(255,255,255,0.06);
-}
-
-.header-brand{
-display:inline-flex;
-align-items:center;
-gap:8px;
-}
-
-/* ============================================================
-   MAIN CONTENT
-   ============================================================ */
-
-main#main-content{
-max-width:1100px;
-margin:0 auto;
-padding:24px 16px;
-}
-
-/* ============================================================
-   HUB LAYOUT
-   ============================================================ */
-
-.hub{
-max-width:1100px;
-margin:18px auto;
-padding:0 16px;
-display:grid;
-grid-template-columns:260px 1fr 260px;
-gap:18px;
-align-items:start;
-}
-
-/* ============================================================
-   SIDE CARDS
-   ============================================================ */
-
-.side-cards{
-display:flex;
-flex-direction:column;
-gap:16px;
-}
-
-.side-card{
-background:linear-gradient(180deg,#0a0a0a,#080808);
-border-radius:8px;
-border:4px solid var(--popup-outer-frame);
-padding:10px;
-box-shadow:0 10px 30px rgba(0,0,0,0.45);
-display:flex;
-flex-direction:column;
-gap:8px;
-align-items:center;
-color:#dfe;
-height:320px;
-overflow:hidden;
-}
-
-.side-card:hover{
-transform:translateY(-6px);
-box-shadow:0 18px 48px rgba(0,0,0,0.6);
-}
-
-.side-card .title-link{
-font-family:"Courier New",monospace;
-font-weight:700;
-color:#b6ff00;
-text-decoration:underline;
-}
-
-.side-card .item-list{
-width:100%;
-list-style:none;
-padding:6px;
-display:flex;
-flex-direction:column;
-gap:8px;
-overflow:auto;
-}
-
-.side-card .item-list li a{
-color:white;
-text-decoration:none;
-font-family:"Courier New",monospace;
-font-size:14px;
-}
-
-.side-card .item-list li a:hover{
-color:#b6ff00;
-}
-
-/* ============================================================
-   CENTER POSTS
-   ============================================================ */
-
-.center-posts{
-text-align:center;
-padding:60px 0;
-min-height:200px;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-background:transparent !important;
-border:none !important;
-box-shadow:none !important;
-}
-
-.center-posts h2{
-color:#000;
-font-family:"Courier New",monospace;
-font-size:32px;
-margin-bottom:28px;
-font-weight:700;
-text-shadow:
-1px 1px 0 rgba(0,0,0,0.35),
-0 0 4px rgba(0,0,0,0.15);
-}
-
-.center-posts ul{
-list-style:none;
-padding:0;
-margin:0;
-display:flex;
-flex-direction:column;
-gap:18px;
-}
-
-.center-posts a{
-font-family:"Courier New",monospace;
-font-size:26px;
-color:#000 !important;
-font-weight:800;
-text-decoration:none;
-text-shadow:none !important;
-}
-
-/* ============================================================
-   TERMINAL FOOTER
-   ============================================================ */
-
-.sh-terminal{
-max-width:1100px;
-margin:30px auto;
-background:#000;
-padding:12px;
-border-radius:6px;
-border:2px solid var(--bright-border);
-color:var(--bright-border);
-font-family:"Courier New",monospace;
-box-shadow:0 12px 30px rgba(0,0,0,0.4);
-}
-
-/* ============================================================
-   AUDIO PLAYER
-   ============================================================ */
-
-#shaltz-audio-player{
-position:fixed;
-right:18px;
-bottom:18px;
-background:#000;
-border:2px solid var(--bright-border);
-color:var(--bright-border);
-padding:8px;
-width:260px;
-border-radius:6px;
-z-index:9999;
-}
-
-#shaltz-audio-player .sh-btn{
-background:transparent;
-border:1px solid var(--bright-border);
-color:var(--bright-border);
-padding:4px 6px;
-cursor:pointer;
-}
-
-/* ============================================================
-   CRT OVERLAY
-   ============================================================ */
-
-.crt-overlay{
-pointer-events:none;
-position:fixed;
-inset:0;
-background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px);
-background-size:100% 3px;
-opacity:0.15;
-z-index:999;
-}
-
-body::after{
-content:'';
-position:fixed;
-inset:0;
-pointer-events:none;
-background-image:
-radial-gradient(circle at 20% 10%, rgba(0,0,0,0.06), transparent 10%),
-radial-gradient(circle at 80% 80%, rgba(0,0,0,0.05), transparent 10%);
-opacity:0.12;
-z-index:998;
-}
-
-/* ============================================================
-   POPUP SYSTEM
-   ============================================================ */
-
-#sh-post-popup{
-position:fixed;
-inset:18px;
-display:flex;
-align-items:center;
-justify-content:center;
-z-index:100000;
-pointer-events:none;
-}
-
-#sh-post-popup.hidden{
-display:none;
-}
-
-.sh-popup-outer-frame{
-border:6px solid var(--popup-outer-frame);
-border-radius:8px;
-padding:6px;
-box-shadow:0 14px 40px rgba(0,0,0,0.65);
-max-width:calc(100% - 48px);
-max-height:calc(100% - 48px);
-pointer-events:auto;
-}
-
-.sh-popup-window{
-max-width:860px;
-max-height:88vh;
-overflow:auto;
-background:linear-gradient(180deg,var(--popup-bg-1),var(--popup-bg-2));
-border-radius:6px;
-padding:28px;
-border:2px solid var(--popup-border);
-color:#ddd;
-}
-
-.sh-popup-body{
-color:#f3f3f3;
-line-height:1.65;
-font-size:16px;
-}
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-
-@media (max-width:860px){
-
-.hub{
-grid-template-columns:1fr;
-}
-
-.side-cards{
-flex-direction:row;
-overflow-x:auto;
-}
-
-.side-card{
-min-width:180px;
-height:auto;
-}
-
-.center-posts{
-padding:40px 0;
-}
-
-}
-
-@media (max-width:540px){
-
-.old-site-title{
-font-size:32px;
-}
-
-main#main-content{
-padding:12px;
-}
-
+/* Keep important content outside phone display cutouts in landscape. */
+@media(max-width:900px){
+ .old-header{padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right));padding-top:max(16px, env(safe-area-inset-top))}
+ #main-content{padding-left:max(16px, env(safe-area-inset-left));padding-right:max(16px, env(safe-area-inset-right))}
+ .sh-terminal{margin-left:max(16px, env(safe-area-inset-left));margin-right:max(16px, env(safe-area-inset-right))}
+ @media(min-width:1281px){.sh-terminal{margin-left:auto;margin-right:auto}}
 }

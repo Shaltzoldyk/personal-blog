@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 
 <title>Shaltz — Thoughts on systems, markets, people, and how things work</title>
 
@@ -24,18 +24,21 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="alternate" type="application/rss+xml" title="Shaltz" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Shaltz" href="/Feed.xml">
 <meta name="theme-color" content="#b6ff00">
 
 <link rel="stylesheet" href="styles.css"/>
+<link rel="stylesheet" href="styles/posts.css"/>
+<link rel="stylesheet" href="styles/player.css"/>
 
 </head>
 
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header class="old-header">
 <div class="header-brand">
-<img src="/favicon-32x32.png" class="site-logo">
+<img src="/favicon-32x32.png" class="site-logo" alt="" width="48" height="48">
 <div>
 <h1 class="old-site-title">
 The emperor of the permanent underclass
@@ -50,44 +53,11 @@ The emperor of the permanent underclass
 
 <section class="hub">
 
-<div class="side-cards">
+<section class="center-posts" aria-labelledby="writing-title">
 
-<div class="side-card">
-<a class="title-link">Music I like</a>
-<ul class="item-list">
-<li><a href="https://open.spotify.com/album/3b4E89rxzZQ9zkhgKpj8N4">Animals</a></li>
-<li><a href="https://open.spotify.com/album/77CZUF57sYqgtznUe3OikQ">I love my computer</a></li>
-<li><a href="https://open.spotify.com/album/4Uv86qWpGTxf7fU7lG5X6F">The college dropout</a></li>
-<li><a href="https://open.spotify.com/album/6QaVfG1pHYl1z15ZxkvVDW">Sgt. Pepper's lonely hearts club band</a></li>
-<li><a href="https://open.spotify.com/album/7dAm8ShwJLFm9SaJ6Yc58O?si=FkJ0VfqEQzapKyysQr9Ruw">Die lit</a></li>
-<li><a href="https://open.spotify.com/album/3HFbH1loOUbqCyPsLuHLLh?si=V-1tET5IT0ebShZou3NxAQ">Room on fire</a></li>
-<li><a href="https://open.spotify.com/album/6mm1Skz3JE6AXneya9Nyiv?si=owpdGCiISZS1JEqlzBDWMg">Oracular spectacular</a></li>
+<h2 id="writing-title">Start here:</h2>
 
-
-</ul>
-</div>
-
-<div class="side-card">
-<a class="title-link">Books I like</a>
-<ul class="item-list">
-<li><a href="https://www.goodreads.com/book/show/205478817-dao-de-jing">Dao De Jing</a></li>
-<li><a href="https://www.goodreads.com/book/show/249042.Darkness_Visible">Darkness Visible</a></li>
-<li><a href="https://www.goodreads.com/book/show/28820444-the-elephant-in-the-brain">The Elephant in the Brain</a></li>
-<li><a href="https://www.goodreads.com/book/show/36064445-skin-in-the-game">Skin in the Game</a></li>
-<li><a href="https://www.goodreads.com/book/show/61439040-1984">1984</a></li>
-<li><a href="https://www.goodreads.com/book/show/38315.Fooled_by_Randomness">Fooled by randomness</a></li>
-<li><a href="https://www.goodreads.com/book/show/18176747-the-hard-thing-about-hard-things">The hard things about hard things</a></li>
-
-</ul>
-</div>
-
-</div>
-
-<div class="center-posts">
-
-<h2>Start here:</h2>
-
-<ul>
+<ul id="post-list">
 
 <li>
 <a href="posts/trade-framework.html">
@@ -107,12 +77,45 @@ The Permanent Underclass is not as bad as one might think
 
 </ul>
 
-</div>
-
-<div class="side-cards">
+</section>
+<div class="side-cards left-side">
 
 <div class="side-card">
-<a class="title-link">Articles I like</a>
+<h2 class="title-link">Music I like</h2>
+<ul class="item-list">
+<li><a href="https://open.spotify.com/album/3b4E89rxzZQ9zkhgKpj8N4">Animals</a></li>
+<li><a href="https://open.spotify.com/album/77CZUF57sYqgtznUe3OikQ">I love my computer</a></li>
+<li><a href="https://open.spotify.com/album/4Uv86qWpGTxf7fU7lG5X6F">The college dropout</a></li>
+<li><a href="https://open.spotify.com/album/6QaVfG1pHYl1z15ZxkvVDW">Sgt. Pepper's lonely hearts club band</a></li>
+<li><a href="https://open.spotify.com/album/7dAm8ShwJLFm9SaJ6Yc58O?si=FkJ0VfqEQzapKyysQr9Ruw">Die lit</a></li>
+<li><a href="https://open.spotify.com/album/3HFbH1loOUbqCyPsLuHLLh?si=V-1tET5IT0ebShZou3NxAQ">Room on fire</a></li>
+<li><a href="https://open.spotify.com/album/6mm1Skz3JE6AXneya9Nyiv?si=owpdGCiISZS1JEqlzBDWMg">Oracular spectacular</a></li>
+
+
+</ul>
+<div class="rotation"><span>On repeat:</span> Jump · Long Time · Miss The Rage</div>
+</div>
+
+<div class="side-card">
+<h2 class="title-link">Books I like</h2>
+<ul class="item-list">
+<li><a href="https://www.goodreads.com/book/show/205478817-dao-de-jing">Dao De Jing</a></li>
+<li><a href="https://www.goodreads.com/book/show/249042.Darkness_Visible">Darkness Visible</a></li>
+<li><a href="https://www.goodreads.com/book/show/28820444-the-elephant-in-the-brain">The Elephant in the Brain</a></li>
+<li><a href="https://www.goodreads.com/book/show/36064445-skin-in-the-game">Skin in the Game</a></li>
+<li><a href="https://www.goodreads.com/book/show/61439040-1984">1984</a></li>
+<li><a href="https://www.goodreads.com/book/show/38315.Fooled_by_Randomness">Fooled by randomness</a></li>
+<li><a href="https://www.goodreads.com/book/show/18176747-the-hard-thing-about-hard-things">The hard things about hard things</a></li>
+
+</ul>
+</div>
+
+</div>
+
+<div class="side-cards right-side">
+
+<div class="side-card">
+<h2 class="title-link">Articles I like</h2>
 <ul class="item-list">
 <li><a href="https://oldcoinbad.com/p/long-degeneracy">Long Degeneracy — Jez</a></li>
 <li><a href="https://maybeltr.substack.com/p/what-could-go-right">What could go right? - LTR</a></li>
@@ -124,7 +127,7 @@ The Permanent Underclass is not as bad as one might think
 </div>
 
 <div class="side-card">
-<a class="title-link">Movies I like</a>
+<h2 class="title-link">Movies I like</h2>
 <ul class="item-list">
 <li><a href="https://letterboxd.com/film/wild-strawberries/">Wild strawberries</a></li>
 <li><a href="https://letterboxd.com/film/fight-club/">Fight club</a></li>
@@ -142,12 +145,13 @@ The Permanent Underclass is not as bad as one might think
 
 </main>
 
-<div id="page-dim-overlay" class="hidden"></div>
+
 
 <footer class="sh-terminal">
 <div class="line">Life is short, go long to hedge</div>
-<div class="line"></div>
+<a href="Feed.xml" class="rss">RSS</a>
 </footer>
+
 
 <script src="js/player.js" defer></script>
 <script src="js/post-popup.js" defer></script>

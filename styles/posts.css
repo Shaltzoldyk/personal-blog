@@ -1,125 +1,38 @@
-/* ============================================================
-   POSTS.CSS — all post reading styles live here.
-   Every post links: base.css + posts.css
-   Index never links this file.
-   ============================================================ */
-
-/* ============================================================
-   BODY & BACKGROUND
-   ============================================================ */
-
-body {
-  background: #0a0a0a;
-  color: #eaeaea;
-  overflow-y: auto;
+/* Shared reading styles: full posts and desktop reading window. */
+body.post-page{background:#0a0a0a;color:#eaeaea;overflow-y:auto;min-height:100vh}
+body.post-page::before{display:none}
+.post-container{max-width:744px;margin:44px auto 72px;padding:0 24px;color:#eaeaea}
+.post-container .back-home{display:inline-flex;align-items:center;min-height:44px;margin-bottom:24px;color:#b6ff00;font:700 14px/1.5 "Courier New",monospace;text-decoration:none}
+.post-container .back-home:hover{text-decoration:underline}
+.post-container h1{font:700 clamp(30px,5vw,49px)/1.15 "Courier New",monospace;letter-spacing:-.045em;color:#f8f8f8;margin:0 0 25px;padding-bottom:22px;border-bottom:1px solid #454545;overflow-wrap:break-word}
+.blog-post{font-family:Arial,"Helvetica Neue",sans-serif;font-size:19px;line-height:1.75;overflow-wrap:break-word}
+.blog-post h2,.blog-post h3{font-family:"Courier New",monospace;color:#f8f8f8;line-height:1.25;margin:42px 0 16px;letter-spacing:-.035em}
+.blog-post h2{font-size:27px}
+.blog-post h3{font-size:22px}
+.blog-post p{margin:18px 0;color:#eaeaea}
+.blog-post blockquote{border-left:3px solid #b6ff00;padding-left:16px;color:#cfcfcf;margin:24px 0}
+.blog-post ul,.blog-post ol{padding-left:24px;margin:16px 0 24px}
+.blog-post li{margin-bottom:10px}
+.blog-post strong{color:#fff}
+.blog-post a{color:#b6ff00;text-decoration:underline;text-underline-offset:3px}
+.post-container a:focus-visible{outline:2px solid #b6ff00;outline-offset:4px}
+.blog-post img{display:block;width:auto;max-width:100%;height:auto;margin:24px auto;border-radius:4px}
+.blog-post pre{background:#151515;padding:16px;border:1px solid #333;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5;font-size:14px;color:#b6ff00}
+@media(max-width:560px){
+body.post-page .post-container{margin:18px auto 45px;padding:0 20px}
+.post-container .back-home{margin-bottom:17px}
+.post-container h1{font-size:clamp(29px,8vw,39px);padding-bottom:20px;margin-bottom:24px}
+.blog-post{font-size:18px;line-height:1.7}
+.blog-post h2{font-size:24px;margin-top:34px}
+.blog-post h3{font-size:20px}
 }
 
-/* ============================================================
-   LAYOUT
-   ============================================================ */
+/* Longform references and publication dates. */
+.blog-post .post-date{font:14px/1.4 "Courier New",monospace;color:#aaa;margin:-8px 0 24px}
+.blog-post .references{font-size:.88em;line-height:1.6;overflow-wrap:anywhere}
+.blog-post .references p{scroll-margin-top:16px;margin:12px 0}
+.blog-post .footnote-ref{white-space:nowrap;font-size:.83em}
 
-.post-container {
-  max-width: 720px;
-  margin: 60px auto;
-  padding: 0 20px;
-}
-
-/* ============================================================
-   BACK LINK
-   ============================================================ */
-
-.back-home {
-  display: inline-block;
-  margin-bottom: 32px;
-  font-size: 13px;
-  color: #b6ff00;
-  text-decoration: none;
-}
-
-.back-home:hover {
-  text-decoration: underline;
-}
-
-/* ============================================================
-   POST CONTENT
-   ============================================================ */
-
-.blog-post {
-  font-family: 'Inter', sans-serif;
-  font-size: 18px;
-  line-height: 1.75;
-}
-
-.blog-post h1 {
-  font-size: 34px;
-  line-height: 1.2;
-  color: #ffffff;
-  margin-bottom: 12px;
-}
-
-.blog-post h2,
-.blog-post h3 {
-  color: #ffffff;
-  margin-top: 48px;
-  margin-bottom: 16px;
-}
-
-.blog-post p {
-  margin: 18px 0;
-  color: #eaeaea;
-}
-
-.blog-post blockquote {
-  border-left: 3px solid #b6ff00;
-  padding-left: 16px;
-  color: #cfcfcf;
-  margin: 24px 0;
-}
-
-.blog-post ul,
-.blog-post ol {
-  padding-left: 24px;
-  margin: 16px 0 24px;
-}
-
-.blog-post li {
-  margin-bottom: 10px;
-}
-
-.blog-post strong {
-  color: #ffffff;
-}
-
-.blog-post img {
-  width: 100%;
-  margin: 24px 0;
-  border-radius: 6px;
-}
-
-.blog-post pre {
-  background: #111;
-  padding: 16px;
-  border-radius: 6px;
-  overflow-x: auto;
-  font-size: 14px;
-  color: #b6ff00;
-}
-
-/* ============================================================
-   MOBILE
-   ============================================================ */
-
-@media (max-width: 768px) {
-  .post-container {
-    margin: 40px 16px;
-    padding: 0;
-  }
-
-  .blog-post h1 {
-    font-size: 26px;
-  }
-
-  .blog-post {
-    font-size: 16px;
-  }
+@media(max-width:900px){
+ body.post-page .post-container{padding-left:max(20px, env(safe-area-inset-left));padding-right:max(20px, env(safe-area-inset-right));}
 }
